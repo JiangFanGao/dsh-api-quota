@@ -1,0 +1,15 @@
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+*.log
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.env
+.env.*
+
+# 真实账号验证脚本写出的临时凭据（默认在系统临时目录，不应进入仓库）
+minimax-login.json
+*.tmp

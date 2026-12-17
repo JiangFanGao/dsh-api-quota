@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "API remaining quota",
+    "description": "Shows the remaining balance of connected model APIs in the session header, with per-provider details and official usage and top-up links."
+  }
+}

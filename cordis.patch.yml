@@ -1,0 +1,7 @@
+- insert:
+    - id: dsh-api-quota
+      name: '@local/dsh-api-quota'
+      config:
+        cacheTtlSeconds: 120
+        refreshIntervalSeconds: 300
+        requestTimeoutMs: 15000

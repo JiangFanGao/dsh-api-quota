@@ -1,0 +1,56 @@
+{
+    "name":  "@local/dsh-api-quota",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "Show remaining model API quota in the DeepSeek Harness session header.",
+    "license":  "MIT",
+    "keywords":  [
+                     "deepseek-harness",
+                     "dsh",
+                     "plugin",
+                     "quota",
+                     "balance",
+                     "credits"
+                 ],
+    "main":  "./host/index.js",
+    "scripts":  {
+                    "test":  "node --test test/login.test.js test/routes.test.js test/links.test.js",
+                    "check":  "node --check host/index.js \u0026\u0026 node --check host/login.js \u0026\u0026 node --check host/quota.js \u0026\u0026 node --check client/index.js"
+                },
+    "exports":  {
+                    ".":  "./host/index.js",
+                    "./client":  "./client/index.js",
+                    "./locale/*.json":  "./locale/*.json",
+                    "./icon":  "./icon.svg",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "host",
+                  "client",
+                  "locale/*.json",
+                  "cordis.patch.yml",
+                  "icon.svg",
+                  "docs",
+                  "README.md"
+              ],
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           },
+                "client":  {
+                               "inject":  [
+
+                                          ],
+                               "platform":  "web"
+                           }
+            },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/JiangFanGao/dsh-api-quota.git"
+                   },
+    "homepage":  "https://github.com/JiangFanGao/dsh-api-quota#readme",
+    "bugs":  {
+                 "url":  "https://github.com/JiangFanGao/dsh-api-quota/issues"
+             }
+}

@@ -1,0 +1,10 @@
+# 文本文件在仓库中统一存为 LF，检出时按平台换行；图片等二进制文件不做转换。
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
