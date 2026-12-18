@@ -358,7 +358,11 @@ export async function deleteStoredCredential(region) {
 // Resolution used by the quota collector
 // ---------------------------------------------------------------------------
 
-const refreshes = new Map()
+// A rotating refresh token may only be exchanged once. The MiniMax provider
+// plugin (dsh-cn-providers) renews the same stored login, so the in-flight map
+// is shared process-wide to make both plugins join the same refresh request.
+const REFRESH_MAP_KEY = Symbol.for('dsh.minimax.oauth.refresh')
+const refreshes = (globalThis[REFRESH_MAP_KEY] ??= new Map())
 
 /**
  * The plugin's own bearer for a region, refreshing and persisting it when the
